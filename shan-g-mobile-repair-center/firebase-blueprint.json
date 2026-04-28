@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "RepairJob": {
+      "title": "Repair Job",
+      "description": "Represents a mobile device repair request and its diagnostic/status details.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string" },
+        "userId": { "type": "string" },
+        "status": { "type": "string", "enum": ["received", "diagnosing", "repaired", "not_repaired", "closed"] },
+        "deviceModel": { "type": "string" },
+        "brand": { "type": "string" },
+        "problemCategory": { "type": "string" },
+        "followUpAnswers": { "type": "object" },
+        "diagnosis": { "type": "object" },
+        "amount": { "type": "number" },
+        "paymentVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" }
+      },
+      "required": ["jobId", "userId", "status", "deviceModel", "brand", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notifications for job status updates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "message": { "type": "string" },
+        "jobId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "message", "jobId", "createdAt"]
+    },
+    "AdminSettings": {
+      "title": "Admin Settings",
+      "description": "Global shop configuration and controls.",
+      "type": "object",
+      "properties": {
+        "dailyLimit": { "type": "number" },
+        "currentJobCount": { "type": "number" },
+        "qrImageUrl": { "type": "string" },
+        "easyPaisaNumber": { "type": "string" },
+        "jazzCashNumber": { "type": "string" }
+      }
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Users with administrative privileges.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/repair_jobs/{jobId}": {
+      "schema": "RepairJob",
+      "description": "Store for repair jobs."
+    },
+    "/notifications/{notifId}": {
+      "schema": "Notification",
+      "description": "Personalized user notifications."
+    },
+    "/config/admin_settings": {
+      "schema": "AdminSettings",
+      "description": "Singleton configuration for the shop."
+    },
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "List of authorized administrator UIDs."
+    }
+  }
+}

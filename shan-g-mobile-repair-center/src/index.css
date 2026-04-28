@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-[#fdfdfd] text-slate-900 selection:bg-indigo-100;
+  }
+}
+
+/* Minimal Soft UI Components */
+.soft-card {
+  @apply bg-white border border-slate-100 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300;
+}
+
+.soft-card-hover {
+  @apply hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.08)] hover:-translate-y-0.5;
+}
+
+.soft-btn-primary {
+  @apply bg-indigo-600 text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition-all hover:bg-indigo-700 active:scale-95 shadow-lg shadow-indigo-100 flex items-center justify-center gap-2;
+}
+
+.soft-btn-secondary {
+  @apply bg-slate-50 text-slate-600 px-6 py-2.5 rounded-xl font-semibold text-sm transition-all hover:bg-slate-100 flex items-center justify-center gap-2;
+}
+
+.soft-input {
+  @apply bg-slate-50/50 border border-slate-200 p-3.5 rounded-xl text-sm text-slate-900 focus:bg-white focus:border-indigo-500/50 outline-none transition-all placeholder:text-slate-400;
+}
+
+.text-display {
+  @apply font-display tracking-tight text-slate-900;
+}
+
+.label-micro {
+  @apply text-[10px] font-bold uppercase tracking-wider text-slate-400;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300;
+}
